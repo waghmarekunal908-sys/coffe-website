@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kunal's Caffe</title>
+<style>
+/* ====== CSS ====== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f5f5;
+}
+
+/* Header */
+header {
+    background: #4e2600; /* Coffee brown */
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav button {
+    padding: 8px 14px;
+    margin-right: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cart {
+    cursor: pointer;
+}
+
+.cart span {
+    background: red;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 50%;
+}
+
+/* Sections hidden by default */
+section {
+    display: none;
+    padding: 20px;
+}
+
+/* Home Section Styling */
+#home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    text-align: center;
+    background: linear-gradient(120deg, #fceabb, #f8b500); /* warm gradient */
+    color: #4e2600;
+}
+
+#home h1 {
+    color: #4e2600;          
+    font-size: 3em;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px #f5deb3; /* subtle shadow */
+    text-align: center;
+}
+
+#home p {
+    color: #6b3e00;          
+    font-size: 1.2em;
+    text-align: center;
+    margin: 5px 5px;
+}
+
+#home .btn {
+    padding: 12px 25px;
+    font-size: 1em;
+    margin-top: 20px;
+    background: #4e2600;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#home .btn:hover {
+    opacity: 0.85;
+}
+
+/* Menu Styling */
+.menu {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+}
+
+.item button {
+    background: #4e2600;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+/* Form & Buttons */
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+}
+
+.btn {
+    width: 100%;
+    padding: 10px;
+    background: #4e2600;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Order Summary */
+.summary {
+    background: white;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.qty-btn {
+    padding: 2px 8px;
+    margin: 0 5px;
+}
+
+/* Hover Effects */
+nav button:hover,
+.item button:hover,
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* Responsive Menu Grid */
+@media(min-width: 768px){
+    #menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+}
+
+/* Print View */
+@media print {
+    header, nav, button { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2 onclick="showMenu()" style="cursor:pointer;">☕ Kunal's Caffe</h2>
+    <nav>
+        <button onclick="showHome()">Home</button>
+        <button onclick="showMenu()">Menu</button>
+        <button onclick="showOrder()">Order</button>
+    </nav>
+    <div class="cart" onclick="showOrder()">🛒 Cart <span id="cartCount">0</span></div>
+</header>
+
+<!-- Home Section -->
+<section id="home">
+    <h1>Welcome to Kunal's Caffe</h1>
+    <p>Sip, savor, and relax – every cup crafted with love.</p>
+    <p>Treat yourself to snacks and drinks that turn ordinary moments into memories.</p>
+    <button class="btn" onclick="showMenu()">Explore Menu</button>
+</section>
+
+<!-- Menu Section -->
+<section id="menu">
+    <h2>Menu</h2>
+
+    <!-- Coffee -->
+    <div class="menu">
+        <h3>☕ Coffee</h3>
+        <div class="item">Espresso ₹100 <button onclick="addItem('Espresso',100)">Add</button></div>
+        <div class="item">Cappuccino ₹100 <button onclick="addItem('Cappuccino',100)">Add</button></div>
+        <div class="item">Latte ₹250 <button onclick="addItem('Latte',250)">Add</button></div>
+        <div class="item">Americano ₹350 <button onclick="addItem('Americano',350)">Add</button></div>
+        <div class="item">Black Coffee ₹350 <button onclick="addItem('Black Coffee',350)">Add</button></div>
+        <div class="item">Mocha ₹500 <button onclick="addItem('Mocha',500)">Add</button></div>
+    </div>
+
+    <!-- Chai -->
+    <div class="menu">
+        <h3>🍵 Chai</h3>
+        <div class="item">Adrak Chai ₹20 <button onclick="addItem('Adrak Chai',20)">Add</button></div>
+        <div class="item">Chocolate Chai ₹30 <button onclick="addItem('Chocolate Chai',30)">Add</button></div>
+        <div class="item">Kesar Chai ₹25 <button onclick="addItem('Kesar Chai',25)">Add</button></div>
+        <div class="item">Masala Chai ₹25 <button onclick="addItem('Masala Chai',25)">Add</button></div>
+        <div class="item">Kunal Special Chai ₹50 <button onclick="addItem('Kunal Special Chai',50)">Add</button></div>
+    </div>
+
+    <!-- Bites -->
+    <div class="menu">
+        <h3>🍟 Bites</h3>
+        <div class="item">Maska Bun ₹50 <button onclick="addItem('Maska Bun',50)">Add</button></div>
+        <div class="item">Corn Chaat ₹50 <button onclick="addItem('Corn Chaat',50)">Add</button></div>
+        <div class="item">French Fries ₹90 <button onclick="addItem('French Fries',90)">Add</button></div>
+        <div class="item">Cheese Chilli Toast ₹100 <button onclick="addItem('Cheese Chilli Toast',100)">Add</button></div>
+    </div>
+
+    <!-- Maggie -->
+    <div class="menu">
+        <h3>🍜 Maggie</h3>
+        <div class="item">Plain Maggie ₹50 <button onclick="addItem('Plain Maggie',50)">Add</button></div>
+        <div class="item">Double Masala Maggie ₹80 <button onclick="addItem('Double Masala Maggie',80)">Add</button></div>
+        <div class="item">Tandoori Maggie ₹100 <button onclick="addItem('Tandoori Maggie',100)">Add</button></div>
+    </div>
+
+    <!-- Burger -->
+    <div class="menu">
+        <h3>🍔 Burger</h3>
+        <div class="item">Aloo Tikki Burger ₹70 <button onclick="addItem('Aloo Tikki Burger',70)">Add</button></div>
+        <div class="item">Veg Burger ₹100 <button onclick="addItem('Veg Burger',100)">Add</button></div>
+        <div class="item">Special Burger ₹150 <button onclick="addItem('Special Burger',150)">Add</button></div>
+    </div>
+
+    <!-- Pasta -->
+    <div class="menu">
+        <h3>🍝 Pasta</h3>
+        <div class="item">Red Sauce Pasta ₹160 <button onclick="addItem('Red Sauce Pasta',160)">Add</button></div>
+        <div class="item">Baked Cheese Pasta ₹180 <button onclick="addItem('Baked Cheese Pasta',180)">Add</button></div>
+    </div>
+
+    <!-- Sandwich -->
+    <div class="menu">
+        <h3>🥪 Sandwich</h3>
+        <div class="item">Corn Masala Sandwich ₹60 <button onclick="addItem('Corn Masala Sandwich',60)">Add</button></div>
+        <div class="item">Bombay Kachha Sandwich ₹80 <button onclick="addItem('Bombay Kachha Sandwich',80)">Add</button></div>
+        <div class="item">Mayo Delight Sandwich ₹80 <button onclick="addItem('Mayo Delight Sandwich',80)">Add</button></div>
+        <div class="item">Veggie Grill Sandwich ₹90 <button onclick="addItem('Veggie Grill Sandwich',90)">Add</button></div>
+        <div class="item">Paneer Sandwich ₹120 <button onclick="addItem('Paneer Sandwich',120)">Add</button></div>
+    </div>
+</section>
+
+<!-- Order Section -->
+<section id="order">
+    <h2>Order Details</h2>
+    <input type="text" id="custName" placeholder="Customer Name">
+    <input type="text" id="custMobile" placeholder="Mobile Number">
+    <div class="summary" id="orderList"></div>
+    <button class="btn" onclick="generateBill()">Generate Bill</button>
+    <div class="summary" id="billBox" style="display:none;"></div>
+    <button class="btn" onclick="window.print()">Print Receipt</button>
+</section>
+
+<script>
+/* ====== JS ====== */
+let cart = [];
+
+function hideAll(){
+    document.getElementById("home").style.display = "none";
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("order").style.display = "none";
+}
+
+function showHome(){ hideAll(); document.getElementById("home").style.display = "block"; }
+function showMenu(){ hideAll(); document.getElementById("menu").style.display = "block"; }
+function showOrder(){ hideAll(); document.getElementById("order").style.display = "block"; displayCart(); }
+
+showHome();
+
+function addItem(name, price){
+    let item = cart.find(i => i.name === name);
+    if(item){ item.qty++; } 
+    else { cart.push({name, price, qty:1}); }
+    updateCartCount();
+}
+
+function updateCartCount(){
+    document.getElementById("cartCount").innerText = cart.reduce((s, i) => s + i.qty, 0);
+}
+
+function changeQty(i, d){
+    cart[i].qty += d;
+    if(cart[i].qty <= 0) cart.splice(i, 1);
+    updateCartCount();
+    displayCart();
+}
+
+function displayCart(){
+    let orderList = document.getElementById("orderList");
+    orderList.innerHTML = "<b>Selected Items</b><br>";
+    if(cart.length === 0){ orderList.innerHTML += "Cart is empty"; return; }
+    cart.forEach((i, idx) => {
+        orderList.innerHTML += `${i.name} ₹${i.price} 
+        <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button> 
+        ${i.qty} 
+        <button class="qty-btn" onclick="changeQty(${idx},1)">+</button><br>`;
+    });
+}
+
+function getDateTime(){
+    let d = new Date();
+    return { date: d.toLocaleDateString("en-IN"), time: d.toLocaleTimeString("en-IN") };
+}
+
+function generateOrderId(){
+    let d = new Date();
+    let date = d.getFullYear()+
+        (d.getMonth()+1).toString().padStart(2,'0')+
+        d.getDate().toString().padStart(2,'0');
+    let rand = Math.floor(1000 + Math.random()*9000);
+    return "KC-"+date+"-"+rand;
+}
+
+function generateBill(){
+    let n = document.getElementById("custName").value.trim();
+    let m = document.getElementById("custMobile").value.trim();
+    if(n==="" || !/^[0-9]{10}$/.test(m) || cart.length===0){
+        alert("Enter valid details"); return;
+    }
+
+    let orderId = generateOrderId();
+    let dt = getDateTime();
+    let total = 0;
+    let html = `<h3>🧾 Kunal's Caffe Receipt</h3>
+    <b>Order ID:</b> ${orderId}<br>
+    <b>Date:</b> ${dt.date}<br>
+    <b>Time:</b> ${dt.time}<br><br>
+    <b>Name:</b> ${n}<br>
+    <b>Mobile:</b> ${m}<hr>`;
+
+    cart.forEach(i => {
+        let sub = i.price*i.qty;
+        total += sub;
+        html += `${i.name} × ${i.qty} = ₹${sub}<br>`;
+    });
+
+    html += `<hr><b>Total: ₹${total}</b><br>
+    <button class="btn" onclick="payNow('${orderId}',${total})">Pay Now</button>`;
+
+    document.getElementById("billBox").innerHTML = html;
+    document.getElementById("billBox").style.display = "block";
+}
+
+function payNow(orderId, amount){
+    alert("Payment Successful!\nOrder ID: "+orderId+"\nAmount Paid: ₹"+amount);
+    cart = [];
+    updateCartCount();
+    displayCart();
+    document.getElementById("billBox").style.display = "none";
+}
+</script>
+
+</body>
+</html>
